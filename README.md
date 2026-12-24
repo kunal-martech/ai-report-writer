@@ -73,9 +73,13 @@ If the validator still fails after the retries (exit 1), the report body is an a
 python3 -m ai_report_writer eval
 ```
 
-Runs the validator over 47 synthetic cases in [evals/cases](evals/cases): 5 clean drafts and deliberately bad ones covering all 14 failure types. It prints precision and recall per type. No model, no network, same result every time.
+Runs the validator over 62 synthetic cases in [evals/cases](evals/cases): 50 deliberately bad drafts covering all 14 failure types and 12 clean drafts that must pass (some are tricky: "one-off", placeholders next to punctuation, relative date phrases, British spelling, phrasal verbs such as "break down"). It prints precision and recall per type. No model, no network, same result every time. The command exits 1 when any case does not match, which it currently does for one case (below).
 
-Cases per type (n): raw_digit 14, unknown_id 3, direction 5, direction_unclear 1, missing_section 2, bad_structure 3, length 2, banned_word 2, guarantee 4, unsupported_cause 3, link_or_html 3, malformed_placeholder 2, missing_caveat 1, pii_leak 2. Precision and recall are 1.00 for every type, but with n of 1 to 3 for most types that is not evidence of anything. **This is a regression check, not a quality measure.** The cases were written by the same author as the validator, so a perfect score shows the checks do what the author intended, not that they catch everything real models do. The plan called for about 60 cases; this set is smaller and has no real model output.
+Cases per type (n) and measured result: raw_digit 15, unknown_id 3, direction 5, direction_unclear 3, missing_section 3, bad_structure 3, length 3, banned_word 3, guarantee 4, unsupported_cause 3, link_or_html 3, malformed_placeholder 3, missing_caveat 2, pii_leak 3. Recall is 1.00 for every type. Precision is 1.00 for every type except direction, which is 0.83 (5 true positives, 1 false positive).
+
+**Known validator miss, kept on purpose:** `clean-noun-gain-loss-before-number`. A clean draft is flagged as `direction` because "loss" and "gain" used as nouns ("the click loss, then break down the gain by page and drill down into ...") are read as direction words and bound to the next number. The validator was not changed; the case records the false positive.
+
+**This is a regression check, not a quality measure.** The cases were written by the same author as the validator (the 15 newest by a model reading the validator code), so a high score shows the checks do what the author intended, not that they catch everything real models do. n is 2 to 5 for most types. The plan called for about 60 cases; this set meets that, but it has no real model output.
 
 ## Limitations
 
