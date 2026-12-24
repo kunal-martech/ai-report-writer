@@ -1,0 +1,15 @@
+{
+  "mock": false,
+  "mode": null,
+  "model": "claude-sonnet-5-5",
+  "ok": true,
+  "fallback_used": false,
+  "input_warnings": [],
+  "attempts": [
+    {
+      "number": 1,
+      "stop_reason": "end_turn",
+      "errors": []
+    }
+  ]
+}

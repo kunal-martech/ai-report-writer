@@ -116,3 +116,11 @@ MIT licence. Copyright (c) 2026 Kunal Yadav.
 `samples/` with `--client "Example Shoes"`: 1 API call, validator passed on attempt 1 (no retries). The report is a draft that needs human review. Files: `samples/real-run-2026-12-25/report/`.
 
 How it was run: through the Claude Code CLI (`claude -p`, Sonnet, Claude Code's system prompt replaced, tools disabled), using a local stand-in for the `anthropic` package, not the Anthropic API directly. Effort, structured output and server-side settings were not applied. The CLI's organization settings injected a memory-file instruction in a first attempt, so the stand-in appends a note telling the model to ignore it; that attempt was discarded and the run repeated. This is one small run: it shows real behaviour, not a benchmark.
+
+Repeat run, 10 times on the same `samples/` with the default settings (files: `samples/real-run-2026-12-25-n10/run-01` to `run-10`, each with a `run-log.json`; `stdout-NN.txt` holds the console output):
+
+| Runs | First-attempt pass | Wilson 95% interval | Retries | Fallbacks | API calls | Error types seen |
+|---|---|---|---|---|---|---|
+| 10 | 10 of 10 (100%) | 72% to 100% | 0 | 0 | 10 (1 per run) | none |
+
+All 10 runs passed the validator on attempt 1. With 10 runs the true first-attempt pass rate could still be as low as about 72%, and one input set and one model say nothing about other exports; no real failure type has been observed yet, so the validator's real-world retry behaviour is still untested. Outputs were checked for leaked memory-file, build-log and local-path text: none found.

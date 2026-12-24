@@ -1,0 +1,4 @@
+Real mode: model claude-sonnet-5-5, up to 3 API calls (SDK auto-retries are off, so the count is exact), cost ceiling about $0.12 (Sonnet 5.5 list prices; actual cost is usually lower).
+attempt 1: passed
+Wrote samples/real-run-2026-12-25-n10/run-08 (report.md, report.html, facts.json, run-log.json)
+Validator passed. This is still a DRAFT: a person must review and approve it.
