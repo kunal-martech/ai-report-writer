@@ -1,0 +1,101 @@
+{
+  "id": "length-too-short",
+  "description": "Far below the minimum length.",
+  "facts": {
+    "facts": [
+      {
+        "id": "F1",
+        "key": "client.name",
+        "label": "client name",
+        "display": "Example Shoes",
+        "sign": 0,
+        "kind": "text"
+      },
+      {
+        "id": "F2",
+        "key": "period.current",
+        "label": "current period label",
+        "display": "Nov 2026",
+        "sign": 0,
+        "kind": "text"
+      },
+      {
+        "id": "F3",
+        "key": "period.previous",
+        "label": "previous period label",
+        "display": "Oct 2026",
+        "sign": 0,
+        "kind": "text"
+      },
+      {
+        "id": "F4",
+        "key": "total.clicks.current",
+        "label": "total clicks, current period",
+        "display": "9,778",
+        "sign": 0,
+        "kind": "number"
+      },
+      {
+        "id": "F5",
+        "key": "total.clicks.change",
+        "label": "change in total clicks (percent, size only)",
+        "display": "13.0%",
+        "sign": -1,
+        "kind": "number"
+      },
+      {
+        "id": "F6",
+        "key": "total.impressions.change",
+        "label": "change in total impressions (percent, size only)",
+        "display": "1.5%",
+        "sign": 1,
+        "kind": "number"
+      },
+      {
+        "id": "F7",
+        "key": "total.position.change",
+        "label": "change in average position (places, size only; up = better)",
+        "display": "0.2 places",
+        "sign": -1,
+        "kind": "number"
+      },
+      {
+        "id": "F8",
+        "key": "gainer.1.name",
+        "label": "top gaining query #1",
+        "display": "blue running shoes",
+        "sign": 0,
+        "kind": "text"
+      },
+      {
+        "id": "F9",
+        "key": "gainer.1.delta",
+        "label": "clicks gained by query #1 (size only)",
+        "display": "580",
+        "sign": 1,
+        "kind": "number"
+      },
+      {
+        "id": "F10",
+        "key": "loser.1.delta",
+        "label": "clicks lost by query #1 (size only)",
+        "display": "765",
+        "sign": -1,
+        "kind": "number"
+      },
+      {
+        "id": "F11",
+        "key": "new.count",
+        "label": "number of queries only in the current export",
+        "display": "6",
+        "sign": 0,
+        "kind": "number"
+      }
+    ],
+    "caveats": []
+  },
+  "draft": "## Summary\nClicks fell by {{F5}}.\n\n## What went well\n- Some gains.\n\n## What to watch\n- Some losses.\n\n## Next steps\n- Review.\n",
+  "expected": [
+    "length"
+  ]
+}

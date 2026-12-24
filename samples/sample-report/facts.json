@@ -1,0 +1,437 @@
+{
+  "facts": [
+    {
+      "id": "F1",
+      "key": "client.name",
+      "label": "client name",
+      "display": "Example Shoes",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F2",
+      "key": "period.current",
+      "label": "current period label",
+      "display": "this month",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F3",
+      "key": "period.previous",
+      "label": "previous period label",
+      "display": "last month",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F4",
+      "key": "total.clicks.current",
+      "label": "total clicks, current period",
+      "display": "9,778",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F5",
+      "key": "total.clicks.previous",
+      "label": "total clicks, previous period",
+      "display": "11,241",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F6",
+      "key": "total.clicks.change",
+      "label": "change in total clicks (percent, size only)",
+      "display": "13.0%",
+      "sign": -1,
+      "kind": "number"
+    },
+    {
+      "id": "F7",
+      "key": "total.impressions.current",
+      "label": "total impressions, current period",
+      "display": "121,072",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F8",
+      "key": "total.impressions.previous",
+      "label": "total impressions, previous period",
+      "display": "119,285",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F9",
+      "key": "total.impressions.change",
+      "label": "change in total impressions (percent, size only)",
+      "display": "1.5%",
+      "sign": 1,
+      "kind": "number"
+    },
+    {
+      "id": "F10",
+      "key": "total.ctr.current",
+      "label": "click-through rate (clicks / impressions), current period",
+      "display": "8.08%",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F11",
+      "key": "total.ctr.previous",
+      "label": "click-through rate, previous period",
+      "display": "9.42%",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F12",
+      "key": "total.ctr.change",
+      "label": "change in click-through rate (percentage points, size only)",
+      "display": "1.35 percentage points",
+      "sign": -1,
+      "kind": "number"
+    },
+    {
+      "id": "F13",
+      "key": "total.position.current",
+      "label": "average position (impression-weighted), current period",
+      "display": "6.6",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F14",
+      "key": "total.position.previous",
+      "label": "average position, previous period",
+      "display": "6.4",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F15",
+      "key": "total.position.change",
+      "label": "change in average position (places, size only; up = better, a lower number)",
+      "display": "0.2 places",
+      "sign": -1,
+      "kind": "number"
+    },
+    {
+      "id": "F16",
+      "key": "gainer.1.name",
+      "label": "top gaining query #1",
+      "display": "blue running shoes",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F17",
+      "key": "gainer.1.delta",
+      "label": "clicks gained by query #1 (size only)",
+      "display": "580",
+      "sign": 1,
+      "kind": "number"
+    },
+    {
+      "id": "F18",
+      "key": "gainer.2.name",
+      "label": "top gaining query #2",
+      "display": "running shoe insoles",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F19",
+      "key": "gainer.2.delta",
+      "label": "clicks gained by query #2 (size only)",
+      "display": "255",
+      "sign": 1,
+      "kind": "number"
+    },
+    {
+      "id": "F20",
+      "key": "gainer.3.name",
+      "label": "top gaining query #3",
+      "display": "compression running socks",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F21",
+      "key": "gainer.3.delta",
+      "label": "clicks gained by query #3 (size only)",
+      "display": "172",
+      "sign": 1,
+      "kind": "number"
+    },
+    {
+      "id": "F22",
+      "key": "loser.1.name",
+      "label": "top losing query #1",
+      "display": "winter running shoes",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F23",
+      "key": "loser.1.delta",
+      "label": "clicks lost by query #1 (size only)",
+      "display": "765",
+      "sign": -1,
+      "kind": "number"
+    },
+    {
+      "id": "F24",
+      "key": "loser.2.name",
+      "label": "top losing query #2",
+      "display": "example running club shoes",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F25",
+      "key": "loser.2.delta",
+      "label": "clicks lost by query #2 (size only)",
+      "display": "131",
+      "sign": -1,
+      "kind": "number"
+    },
+    {
+      "id": "F26",
+      "key": "loser.3.name",
+      "label": "top losing query #3",
+      "display": "trail running shoes women",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F27",
+      "key": "loser.3.delta",
+      "label": "clicks lost by query #3 (size only)",
+      "display": "62",
+      "sign": -1,
+      "kind": "number"
+    },
+    {
+      "id": "F28",
+      "key": "new.count",
+      "label": "number of queries that appear only in the current export",
+      "display": "6",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F29",
+      "key": "new.1.name",
+      "label": "new query #1 (by clicks)",
+      "display": "gravel running shoes",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F30",
+      "key": "new.1.clicks",
+      "label": "current clicks for new query #1",
+      "display": "84",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F31",
+      "key": "new.2.name",
+      "label": "new query #2 (by clicks)",
+      "display": "running shoes subscription",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F32",
+      "key": "new.2.clicks",
+      "label": "current clicks for new query #2",
+      "display": "27",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F33",
+      "key": "new.3.name",
+      "label": "new query #3 (by clicks)",
+      "display": "running shoe fit finder",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F34",
+      "key": "new.3.clicks",
+      "label": "current clicks for new query #3",
+      "display": "17",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F35",
+      "key": "lost.count",
+      "label": "number of queries that appear only in the previous export",
+      "display": "6",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F36",
+      "key": "lost.1.name",
+      "label": "query missing this period #1 (by previous clicks)",
+      "display": "discontinued trail shoes",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F37",
+      "key": "lost.1.clicks",
+      "label": "previous clicks for missing query #1",
+      "display": "39",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F38",
+      "key": "lost.2.name",
+      "label": "query missing this period #2 (by previous clicks)",
+      "display": "retro running trainers",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F39",
+      "key": "lost.2.clicks",
+      "label": "previous clicks for missing query #2",
+      "display": "22",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F40",
+      "key": "lost.3.name",
+      "label": "query missing this period #3 (by previous clicks)",
+      "display": "running shoes clearance",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F41",
+      "key": "lost.3.clicks",
+      "label": "previous clicks for missing query #3",
+      "display": "19",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F42",
+      "key": "near.1.name",
+      "label": "near-page-1 query #1 (position 8-20, high impressions)",
+      "display": "neutral running shoes",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F43",
+      "key": "near.1.position",
+      "label": "average position of near-page-1 query #1",
+      "display": "10.4",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F44",
+      "key": "near.1.impressions",
+      "label": "impressions of near-page-1 query #1",
+      "display": "6,965",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F45",
+      "key": "near.2.name",
+      "label": "near-page-1 query #2 (position 8-20, high impressions)",
+      "display": "vegan running shoes",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F46",
+      "key": "near.2.position",
+      "label": "average position of near-page-1 query #2",
+      "display": "18.4",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F47",
+      "key": "near.2.impressions",
+      "label": "impressions of near-page-1 query #2",
+      "display": "6,851",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F48",
+      "key": "near.3.name",
+      "label": "near-page-1 query #3 (position 8-20, high impressions)",
+      "display": "kids running shoes",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F49",
+      "key": "near.3.position",
+      "label": "average position of near-page-1 query #3",
+      "display": "14.4",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F50",
+      "key": "near.3.impressions",
+      "label": "impressions of near-page-1 query #3",
+      "display": "6,320",
+      "sign": 0,
+      "kind": "number"
+    },
+    {
+      "id": "F51",
+      "key": "page.gainer.name",
+      "label": "page with the largest click gain",
+      "display": "https://www.example.com/returns/",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F52",
+      "key": "page.gainer.delta",
+      "label": "clicks gained by that page (size only)",
+      "display": "1,639",
+      "sign": 1,
+      "kind": "number"
+    },
+    {
+      "id": "F53",
+      "key": "page.loser.name",
+      "label": "page with the largest click loss",
+      "display": "https://www.example.com/sale/",
+      "sign": 0,
+      "kind": "text"
+    },
+    {
+      "id": "F54",
+      "key": "page.loser.delta",
+      "label": "clicks lost by that page (size only)",
+      "display": "1,415",
+      "sign": -1,
+      "kind": "number"
+    }
+  ],
+  "caveats": []
+}
