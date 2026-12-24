@@ -183,6 +183,22 @@ class Structure(unittest.TestCase):
         self.assertEqual(types("\n\n" + good_draft()), set())
 
 
+class DirectionNounAndClause(unittest.TestCase):
+    def test_noun_gain_loss_after_figure_passes(self):
+        d = good_draft() + "- Follow up on the {{F1}} click loss, then break down the {{F2}} gain by page and drill down into {{F3}}.\n"
+        self.assertNotIn("direction", types(d))
+
+    def test_real_direction_claim_near_comma_still_fails(self):
+        fs = small_factset()
+        ids = [f.id for f in fs.facts if f.kind == "number" and f.sign != 0]
+        self.assertTrue(ids)
+        d = good_draft() + "- Overall, clicks rose by {{%s}} in the period.\n" % ids[0]
+        f = fs.by_id[ids[0]]
+        if f.sign > 0:
+            d = d.replace("rose by", "fell by")
+        self.assertIn("direction", types(d))
+
+
 class EvalCounts(unittest.TestCase):
     """Expected case count per failure type in evals/cases (positives = TP + FN)."""
     EXPECTED_N = {
@@ -194,7 +210,7 @@ class EvalCounts(unittest.TestCase):
     def test_per_type_counts(self):
         cases = load_cases(os.path.join(ROOT, "evals", "cases"))
         stats, mism = run_eval(cases)
-        self.assertEqual([m[0] for m in mism], ["clean-noun-gain-loss-before-number"])  # known false positive
+        self.assertEqual(mism, [])
         self.assertEqual(set(self.EXPECTED_N), set(FAILURE_TYPES))
         got = {t: s["tp"] + s["fn"] for t, s in stats.items()}
         self.assertEqual(got, self.EXPECTED_N)

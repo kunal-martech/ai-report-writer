@@ -7,8 +7,6 @@ from ai_report_writer.validator import FAILURE_TYPES
 from tests.helpers import ROOT, TmpDirMixin, good_draft, small_factset
 
 CASES = os.path.join(ROOT, "evals", "cases")
-# Known validator misses kept in the eval set on purpose (case id -> failure type with the false positive).
-KNOWN_MISSES = {"clean-noun-gain-loss-before-number": "direction"}
 
 
 class Eval(unittest.TestCase):
@@ -28,11 +26,11 @@ class Eval(unittest.TestCase):
         self.assertGreaterEqual(sum(1 for c in self.cases if not c["expected"]), 3)
 
     def test_no_mismatches(self):
-        self.assertEqual({m[0] for m in self.mismatches}, set(KNOWN_MISSES))
+        self.assertEqual(self.mismatches, [])
 
-    def test_only_known_misses(self):
+    def test_no_false_positives_or_misses(self):
         for t, s in self.stats.items():
-            self.assertEqual((s["fp"], s["fn"]), (1 if t in KNOWN_MISSES.values() else 0, 0), t)
+            self.assertEqual((s["fp"], s["fn"]), (0, 0), t)
 
     def test_report_lists_each_type(self):
         text = format_report(self.cases, self.stats, self.mismatches)

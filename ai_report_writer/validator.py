@@ -83,7 +83,11 @@ PHRASAL_PRECEDING = {"up": {"follow", "set", "back", "make", "sign", "wrap", "pi
                      "down": {"break", "write", "slow", "narrow", "drill", "settle", "note", "track", "shut", "cut",
                               "calm", "close", "look"}}
 NEGATIONS = {"not", "no", "never", "without", "neither", "nor", "cannot", "hardly", "barely"}
-TOKEN_RE = re.compile(r"\{\{[^{}]*\}\}|[A-Za-z][A-Za-z'\u2019]*")
+TOKEN_RE = re.compile(r"\{\{[^{}]*\}\}|[A-Za-z][A-Za-z'\u2019]*|,")
+CLAUSE_BREAKS = {"then"}
+CLAUSE_STARTERS = {"then", "and", "but", "while", "so", "whereas", "which"}  # after a comma these start a new clause
+# Words that are direction claims only as verbs; after a placeholder they are nouns ("{{F10}} click loss").
+NOUN_PRONE = {"gain", "gains", "loss", "growth", "increase", "decrease", "decline", "drop", "rise", "fall"}
 SENTENCE_SPLIT_RE = re.compile(r"[.!?;\n]+")
 DIRECTION_WINDOW = 8
 NEGATION_WINDOW = 3
@@ -132,7 +136,7 @@ def _direction_of(tok: str, prev):
 
 def _check_direction(draft: str, facts: FactSet, errs: List[ValidationError]) -> None:
     """Each placeholder is checked against the nearest direction word up to DIRECTION_WINDOW tokens before it,
-    in the same sentence (commas do not split). A directional placeholder between them stops the scan,
+    in the same sentence ("then", or a comma followed by and/but/while/so, ends the clause). A directional placeholder between them stops the scan,
     so a verb binds to the first number after it. Negated direction words give direction_unclear."""
     for sentence in SENTENCE_SPLIT_RE.split(draft):
         toks = TOKEN_RE.findall(sentence)
@@ -145,6 +149,9 @@ def _check_direction(draft: str, facts: FactSet, errs: List[ValidationError]) ->
                 continue
             found = None
             for k in range(idx - 1, max(-1, idx - 1 - DIRECTION_WINDOW), -1):
+                if toks[k] in CLAUSE_BREAKS or (toks[k] == "," and k + 1 < idx
+                                                and toks[k + 1].lower() in CLAUSE_STARTERS):
+                    break
                 if toks[k].startswith("{{"):
                     prev_fact = facts.by_id.get(toks[k][2:-2])
                     if prev_fact is not None and prev_fact.kind == "number":
@@ -152,6 +159,9 @@ def _check_direction(draft: str, facts: FactSet, errs: List[ValidationError]) ->
                     continue
                 prev = toks[k - 1].lower() if k > 0 else None
                 d = _direction_of(toks[k], prev)
+                if d and toks[k].lower() in NOUN_PRONE and any(
+                        t.startswith("{{") for t in toks[max(0, k - 2):k]):
+                    continue  # noun use right after a figure: "{{F10}} click loss"
                 if d:
                     found = (k, d)
                     break

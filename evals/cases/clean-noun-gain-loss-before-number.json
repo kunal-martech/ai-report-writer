@@ -1,6 +1,6 @@
 {
   "id": "clean-noun-gain-loss-before-number",
-  "description": "KNOWN FALSE POSITIVE. 'loss' and 'gain' used as nouns are read as direction words and bound to the next placeholder, across a comma. The draft is clean, so expected stays empty.",
+  "description": "Regression case for a fixed false positive. 'loss' and 'gain' used as nouns are read as direction words and bound to the next placeholder, across a comma. The draft is clean, so expected is empty.",
   "facts": {
     "facts": [
       {

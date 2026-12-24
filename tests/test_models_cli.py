@@ -284,8 +284,9 @@ class CliRealMode(TmpDirMixin, unittest.TestCase):
 class EvalCommand(unittest.TestCase):
     def test_eval_runs_and_matches(self):
         code, out, _ = run_cli(["eval"])
-        self.assertEqual(code, 1)  # one known false positive is kept in the eval set on purpose
-        self.assertIn("clean-noun-gain-loss-before-number", out)
+        self.assertEqual(code, 0)
+        self.assertNotIn("MISMATCHES", out)
+        self.assertIn("All 62 cases matched", out)
         self.assertIn("precision", out)
         self.assertIn("raw_digit", out)
 
