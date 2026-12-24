@@ -1,6 +1,6 @@
 {
-  "id": "clean-date",
-  "description": "A date written as D Mon YYYY is allowed.",
+  "id": "raw-digit-percent-word",
+  "description": "The word percent outside a placeholder.",
   "facts": {
     "facts": [
       {
@@ -94,6 +94,8 @@
     ],
     "caveats": []
   },
-  "draft": "## Summary\nFor {{F1}}, organic search clicks fell by {{F5}} in {{F2}} compared with {{F3}}, ending at {{F4}} clicks. Impressions rose {{F6}}, and the average position slipped by {{F7}}. This is a draft for human review, and the data does not show why these movements happened. The export was pulled on 3 Dec 2026.\n\n## What went well\n- The query \"{{F8}}\" gained {{F9}} clicks.\n- {{F11}} queries appeared that were not in the previous export.\n- Possible factors to check are content updates and seasonality; worth confirming with the account team.\n\n## What to watch\n- One query lost {{F10}} clicks, which is the largest single loss in the export.\n- Based on the data supplied, the cause of these changes is not known; treat them as questions to check.\n\n## Next steps\n- Confirm what the agency changed this month and add it to the notes so the next report can explain movements.\n- Review this draft with the account manager before anything is sent to the client.\n",
-  "expected": []
+  "draft": "## Summary\nFor {{F1}}, organic search clicks fell by {{F5}} in {{F2}} compared with {{F3}}, ending at {{F4}} clicks. Impressions rose {{F6}}, and the average position slipped by {{F7}}. This is a draft for human review, and the data does not show why these movements happened. The change is about a percent of traffic.\n\n## What went well\n- The query \"{{F8}}\" gained {{F9}} clicks.\n- {{F11}} queries appeared that were not in the previous export.\n- Possible factors to check are content updates and seasonality; worth confirming with the account team.\n\n## What to watch\n- A single query lost {{F10}} clicks, which is the largest single loss in the export.\n- Based on the data supplied, the cause of these changes is not known; treat them as questions to check.\n\n## Next steps\n- Confirm what the agency changed this month and add it to the notes so the next report can explain movements.\n- Review this draft with the account manager before anything is sent to the client.\n",
+  "expected": [
+    "raw_digit"
+  ]
 }

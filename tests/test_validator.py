@@ -12,8 +12,8 @@ class Clean(unittest.TestCase):
     def test_good_draft_passes(self):
         self.assertEqual(validate(good_draft(), small_factset()), [])
 
-    def test_nine_failure_types_defined(self):
-        self.assertEqual(len(FAILURE_TYPES), 9)
+    def test_fourteen_failure_types_defined(self):
+        self.assertEqual(len(FAILURE_TYPES), 14)
 
     def test_parse_sections_order(self):
         names = [t for t, _ in parse_sections(good_draft())]
@@ -48,11 +48,11 @@ class RawDigit(unittest.TestCase):
     def test_numbered_list_flagged(self):
         self.assertIn("raw_digit", types(good_draft() + "1. Do a thing.\n"))
 
-    def test_date_exception_allowed(self):
-        self.assertEqual(types(good_draft("Clicks fell {{F2}} in the export pulled on 3 Dec 2026.")), set())
+    def test_date_no_longer_allowed(self):
+        self.assertEqual(types(good_draft("Clicks fell {{F2}} in the export pulled on 3 Dec 2026.")), {"raw_digit"})
 
-    def test_date_two_digit_day_allowed(self):
-        self.assertEqual(types(good_draft("Clicks fell {{F2}} as of 31 Jan 2027.")), set())
+    def test_date_two_digit_day_flagged(self):
+        self.assertEqual(types(good_draft("Clicks fell {{F2}} as of 31 Jan 2027.")), {"raw_digit"})
 
     def test_date_without_year_flagged(self):
         self.assertEqual(types(good_draft("Clicks fell {{F2}} on 3 Dec.")), {"raw_digit"})
@@ -124,7 +124,7 @@ class Sections(unittest.TestCase):
     def test_missing_each_section(self):
         for name in ("Summary", "What went well", "What to watch", "Next steps"):
             d = good_draft().replace("## " + name, "### " + name)
-            self.assertEqual(types(d), {"missing_section"}, name)
+            self.assertIn("missing_section", types(d), name)
 
     def test_heading_case_insensitive(self):
         self.assertEqual(types(good_draft().replace("## Summary", "## SUMMARY")), set())
@@ -154,7 +154,8 @@ class BannedAndGuarantee(unittest.TestCase):
         self.assertEqual(types(good_draft("Clicks fell {{F2}}. Incredible!")), {"banned_word"})
 
     def test_banned_phrase(self):
-        self.assertEqual(types(good_draft("Clicks fell {{F2}} thanks to our work.")), {"banned_word"})
+        self.assertEqual(types(good_draft("Clicks fell {{F2}} thanks to our work.")),
+                         {"banned_word", "unsupported_cause"})
 
     def test_banned_not_inside_other_words(self):
         self.assertEqual(types(good_draft("Clicks fell {{F2}} in an unamazingly slow month.")), set())
@@ -175,7 +176,7 @@ class BannedAndGuarantee(unittest.TestCase):
         self.assertEqual(types(good_draft("This will ensure top placement.")), {"guarantee"})
 
     def test_will_be_on_page_one(self):
-        self.assertEqual(types(good_draft("The page will be on page one.")), {"guarantee"})
+        self.assertEqual(types(good_draft("The page will be on page one.")), {"guarantee", "raw_digit"})
 
 
 class CaveatAndPii(unittest.TestCase):

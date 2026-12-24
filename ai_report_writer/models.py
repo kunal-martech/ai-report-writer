@@ -48,6 +48,17 @@ def estimate_cost(system: str, user: str, calls: int, max_tokens: int = MAX_TOKE
     return (total_in * PRICE_IN + calls * max_tokens * PRICE_OUT) / 1_000_000
 
 
+def check_real_mode_ready() -> None:
+    """Fail early (before the cost prompt) if real mode cannot work: SDK missing or no credentials."""
+    try:
+        import anthropic  # noqa: F401  (lazy: only real mode needs the SDK)
+    except ImportError:
+        raise ApiError("the 'anthropic' package is not installed (pip install anthropic)")
+    if not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
+        raise ApiError("no API credentials: set ANTHROPIC_API_KEY (or ANTHROPIC_AUTH_TOKEN), "
+                       "or use --mock to run without an API")
+
+
 class AnthropicModel:
     label = "anthropic"
 
@@ -59,7 +70,9 @@ class AnthropicModel:
             except ImportError:
                 raise ApiError("the 'anthropic' package is not installed (pip install anthropic)")
             try:
-                client = anthropic.Anthropic()
+                # max_retries=0: the SDK default (2) would silently multiply API calls, so the cost
+                # ceiling (calls x max_tokens) would no longer be exact. Our own retry loop is the only retry.
+                client = anthropic.Anthropic(max_retries=0)
             except Exception as exc:
                 raise ApiError("cannot create API client: %s" % redact(str(exc)))
         self.client = client
@@ -110,7 +123,7 @@ class MockModel:
         s = "For %s, organic search clicks %s" % (p("client.name"), clicks_verb)
         if p("total.clicks.change"):
             s += " by %s" % p("total.clicks.change")
-        s += " in %s compared with %s, ending at %s clicks" % (
+        s += " during %s compared with %s, ending at %s clicks" % (
             p("period.current"), p("period.previous"), p("total.clicks.current"))
         if p("total.impressions.change"):
             s += ". Impressions %s %s" % (self._verb("total.impressions.change", "rose", "fell", "held steady at"),
@@ -145,14 +158,15 @@ class MockModel:
         if p("page.loser.name"):
             L.append("- The page %s lost %s clicks." % (p("page.loser.name"), p("page.loser.delta")))
         if "row_cap" in self.facts.caveats:
-            L.append("- Note that this export may not include every query, so the long tail may be missing.")
+            L.append("- Note that this export may not include every query, so the long tail may be missing, and the "
+                     "counts of new and lost queries may be partly artefacts of the export row cap.")
         L.append("- Based on the data supplied, the cause of these changes is not known; treat them as questions to check.")
 
         L += ["", "## Next steps"]
         for i in (1, 2, 3):
             if p("near.%d.name" % i):
-                L.append('- Review the page targeting "%s", which sits at position %s with %s impressions.' % (
+                L.append('- Check which page ranks for "%s", which sits at position %s with %s impressions.' % (
                     p("near.%d.name" % i), p("near.%d.position" % i), p("near.%d.impressions" % i)))
-        L.append("- Confirm what the agency changed this month and add it to the notes so the next report can explain movements.")
+        L.append("- Confirm what the agency changed during the period and add it to the notes so the next report can explain movements.")
         L.append("- Review this draft with the account manager before anything is sent to the client.")
         return "\n".join(L) + "\n"

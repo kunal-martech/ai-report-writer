@@ -10,7 +10,7 @@ Language models get numbers wrong in ways that look fine on the page: a rise wri
 
 1. Code reads the exports and computes the facts: totals, click-through rate, average position, biggest gainers and losers, new and lost queries, queries stuck just off page one. Each fact gets an ID (`F1`, `F2`, ...) and a ready-formatted display value.
 2. The model sees the facts table and writes the narrative using placeholders like `{{F12}}`.
-3. A validator rejects any draft with a typed digit, an unknown ID, a wrong direction ("rose" next to a falling number), a missing section, bad length, hype words, guarantees, a missing export-limit caveat, or an email or phone number. Rejected drafts go back to the model with the errors, up to 2 retries.
+3. A validator rejects any draft with a typed digit or number word, an unknown or malformed placeholder, a wrong or unclear direction, wrong structure, bad length, hype words, guarantees, causal claims, links or HTML, a missing export-limit caveat, or an email or phone number (14 failure types). Rejected drafts go back to the model with the errors, up to 2 retries. If it still fails, the report body is a fixed template filled only from the facts, and the rejected AI draft sits in a collapsed appendix.
 4. Code swaps the placeholders for the real values and writes Markdown and HTML.
 
 ## Quick start (no API key, no cost)
@@ -40,7 +40,7 @@ export ANTHROPIC_API_KEY=...        # read by the SDK, never by this tool
 python3 -m ai_report_writer --dir my-exports --client "Client name"
 ```
 
-It prints the number of API calls and a cost ceiling, then asks y/N (`--yes` skips the question). Default model is `claude-sonnet-5-5`, 3000 output tokens per call. The ceiling uses Sonnet 5.5 list prices from the plan (USD 2 input, USD 10 output per million tokens); check current prices before relying on it.
+Before the cost prompt it checks that the `anthropic` package is installed and that `ANTHROPIC_API_KEY` (or `ANTHROPIC_AUTH_TOKEN`) is set (exit 3 if not). It then prints the number of API calls and a cost ceiling, and asks y/N (`--yes` skips the question). Answering no, end of input, or no terminal without `--yes` exits 2. The client is created with `max_retries=0`: the SDK's own automatic retries (default 2) would otherwise multiply the call count, so the ceiling would not be exact. The cost is that one transient API error (rate limit, 5xx) ends the run with exit 3 instead of being retried silently. Default model is `claude-sonnet-5-5`, 3000 output tokens per call. The ceiling uses Sonnet 5.5 list prices from the plan (USD 2 input, USD 10 output per million tokens); check current prices before relying on it.
 
 **Real mode has not been run for this repository. There was no API key.** It is covered only by tests that use a fake client. Expect to tune the prompt on first real use.
 
@@ -52,20 +52,20 @@ Every report carries a "DRAFT — needs human approval" banner. Nothing is sent 
 2. Read the prose for claims the validator cannot check: a cause the notes do not support, a tone the client would dislike.
 3. Fix the wording, then send it themselves.
 
-If the validator still fails after the retries, the draft is still written with a red error box listing the problems. Do not send it.
+If the validator still fails after the retries (exit 1), the report body is an automatic baseline summary built only from the facts, with the errors in a red box and the rejected AI draft in a collapsed appendix marked "rejected". Do not send it. Existing output is never overwritten: if `--out` already holds a report, the next free `-2`, `-3` folder is used.
 
 ## Output files
 
-`report.md`, `report.html` (self-contained, strict Content-Security-Policy, all text escaped, no scripts), `facts.json`, `run-log.json` (attempts and errors). Mock output is labelled MOCK everywhere.
+`report.md`, `report.html` (self-contained, strict Content-Security-Policy, all text escaped, no scripts), `facts.json`, `run-log.json` (attempts, stop reasons, errors, input warnings). Mock output is labelled MOCK everywhere.
 
 ## Exit codes
 
 | Code | Meaning |
 |---|---|
-| 0 | Draft passed validation (or you answered N at the cost prompt) |
+| 0 | Draft passed validation |
 | 1 | Validation still failing after retries; draft written with errors listed |
-| 2 | Bad input: missing file, wrong columns, non-numeric values, bad flags |
-| 3 | API or authentication failure, or the `anthropic` package is missing |
+| 2 | Bad input: missing or swapped files, wrong columns, non-numeric or non-finite values, undecodable file, unwritable `--out`, bad flags, cost prompt declined or unanswered |
+| 3 | API or authentication failure, missing API key, or the `anthropic` package is missing |
 
 ## Offline evals
 
@@ -73,23 +73,29 @@ If the validator still fails after the retries, the draft is still written with 
 python3 -m ai_report_writer eval
 ```
 
-Runs the validator over 24 synthetic cases in [evals/cases](evals/cases): good drafts and deliberately bad ones covering all 9 failure types. It prints precision and recall per type. No model, no network, same result every time. The cases were written by the same author as the validator, so a perfect score shows the checks do what the author intended, not that they catch everything real models do.
+Runs the validator over 47 synthetic cases in [evals/cases](evals/cases): 5 clean drafts and deliberately bad ones covering all 14 failure types. It prints precision and recall per type. No model, no network, same result every time.
+
+Cases per type (n): raw_digit 14, unknown_id 3, direction 5, direction_unclear 1, missing_section 2, bad_structure 3, length 2, banned_word 2, guarantee 4, unsupported_cause 3, link_or_html 3, malformed_placeholder 2, missing_caveat 1, pii_leak 2. Precision and recall are 1.00 for every type, but with n of 1 to 3 for most types that is not evidence of anything. **This is a regression check, not a quality measure.** The cases were written by the same author as the validator, so a perfect score shows the checks do what the author intended, not that they catch everything real models do. The plan called for about 60 cases; this set is smaller and has no real model output.
 
 ## Limitations
 
-- Real mode untested against the live API (see above).
+- Real mode untested against the live API (see above). No live-model run of any kind has been made, so retry rates and real failure types are unknown.
 - Direction check is a heuristic: it matches direction words to the numbers in the same clause. It misses negations ("did not rise") and sentences that mix several facts.
-- Digits are blocked everywhere, including words like "Q4" and "H1" and numbered lists. Dates are allowed only as `3 Dec 2026`.
+- Digits and number words ("one", "half", "percent") are blocked everywhere, including "Q4" and numbered lists. Dates must also be placeholders.
+- Numbers in agency notes cannot be quoted: the model is told not to copy digits from the notes, and the validator rejects any digit outside a placeholder. Put figures you want in the report into the exports, not the notes.
 - Totals come from the Pages export. Search Console exports are capped at 1,000 rows per file; when a file reaches the cap the report must say the long tail may be missing. Anonymised queries never appear in the Queries export.
 - Average position is weighted by impressions; click-through rate is recomputed from total clicks and impressions.
 - Only Search Console exports are read. No GA4 data.
 - The tool cannot tell whether a cause is true. It only blocks the model from stating causes the validator can recognise as banned phrasing; the notes file is passed to the model as data and a person must check causes.
-- Emails and phone numbers in query text are masked before they reach the model. Other personal data (names) is not detected.
+- Emails and phone numbers in query text and notes are masked before they reach the model, with stable tokens (`[email_1]`, `[phone_1]`). A phone is a `+` number with 8 or more digits, or 10 or more digits that are not years or dates; bare digit runs count only if they look like an Indian, US or UK number, so order IDs and date-like URLs are left alone. Other personal data (names) is not detected.
+- Query, page and period names are pre-filtered before the prompt: control and zero-width characters and newlines removed, `<` and `>` escaped in the prompt, names over 200 characters truncated, and instruction-like text ("ignore previous", "system prompt", "you are now") replaced with `[flagged text]` and noted in the report. This lowers injection risk; it does not remove it.
+- Input formats: UTF-8 and UTF-16 (with byte-order mark) are read; other encodings exit 2. Semicolon-delimited files are read with a warning. European decimals in Position ("15,2", "1.234,5") are converted with a warning; in Clicks and Impressions, and for ambiguous values such as "1,234" in Position, the file is rejected. The first column must be Queries or Pages as expected (English export headers only).
+- At the 1,000-row cap the caveat also says that the new and lost query counts are partly artefacts of the cap.
 - Query text is passed to the model as data inside tags. A hostile query could still try to steer the model; the validator limits the damage but does not prove safety.
 
 ## Tests
 
-189 offline unittest tests, passing on python3 3.14.2 and /usr/bin/python3 3.9.6, about 0.2 seconds each run:
+283 offline unittest tests, passing on python3 3.14.2 and /usr/bin/python3 3.9.6, under a second each run:
 
 ```
 python3 -m unittest discover -s tests -t .
@@ -97,6 +103,6 @@ python3 -m unittest discover -s tests -t .
 
 ## Layout
 
-`ai_report_writer/` code (`facts.py`, `validator.py`, `prompt.py`, `pipeline.py`, `models.py`, `render.py`, `evals.py`, `cli.py`); `tests/`; `evals/cases/`; `samples/`; [docs/product-notes.md](docs/product-notes.md).
+`ai_report_writer/` code (`facts.py`, `validator.py`, `prompt.py`, `pipeline.py`, `models.py`, `render.py`, `evals.py`, `cli.py`); `tests/`; `evals/cases/`; `samples/`; [docs/product-notes.md](docs/product-notes.md) (what was built, departures from the plan).
 
 MIT licence. Copyright (c) 2026 Kunal Yadav.

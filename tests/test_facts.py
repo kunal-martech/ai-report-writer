@@ -133,15 +133,15 @@ class CapAndPii(unittest.TestCase):
         self.assertEqual(fs.caveats, [])
 
     def test_mask_email_and_phone(self):
-        self.assertEqual(mask_pii("mail jo@x.com now"), "mail [email removed] now")
-        self.assertIn("[phone removed]", mask_pii("call +91 98765 43210"))
+        self.assertEqual(mask_pii("mail jo@x.com now"), "mail [email_1] now")
+        self.assertIn("[phone_1]", mask_pii("call +91 98765 43210"))
 
     def test_short_digit_runs_not_masked(self):
         self.assertEqual(mask_pii("top 10 shoes 2026"), "top 10 shoes 2026")
 
     def test_query_email_masked_in_facts(self):
         fs = mk({"a@b.co shoes": (9, 100, 3.0)}, {"a@b.co shoes": (1, 100, 3.0)}, PAGES_C, PAGES_P)
-        self.assertEqual(fs.by_key["gainer.1.name"].display, "[email removed] shoes")
+        self.assertEqual(fs.by_key["gainer.1.name"].display, "[email_1] shoes")
 
 
 class CsvReading(TmpDirMixin, unittest.TestCase):

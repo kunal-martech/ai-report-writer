@@ -3,6 +3,8 @@
   "mode": "flaky",
   "model": null,
   "ok": true,
+  "fallback_used": false,
+  "input_warnings": [],
   "attempts": [
     {
       "number": 1,
@@ -10,7 +12,7 @@
       "errors": [
         "raw_digit: digit in '12%'; write numbers only as {{F#}} placeholders",
         "raw_digit: digit in 'Q4'; write numbers only as {{F#}} placeholders",
-        "direction: {{F6}} is down but the sentence says the opposite: 'organic search clicks rose by {{F6}} in {{F2}} compared with {{F3}}'"
+        "direction: {{F6}} is down but the sentence says the opposite: 'organic search clicks rose by {{F6}}'"
       ]
     },
     {

@@ -205,7 +205,7 @@ class CliRealMode(TmpDirMixin, unittest.TestCase):
     def test_prints_call_count_and_ceiling_and_declines(self):
         c = FakeClient([(real_good_draft(), "end_turn")])
         code, out, _ = run_cli(self.args(), client=c, input_fn=lambda p: "n")
-        self.assertEqual(code, 0)
+        self.assertEqual(code, 2)
         self.assertIn("up to 3 API calls", out)
         self.assertRegex(out, r"cost ceiling about \$\d+\.\d\d")
         self.assertEqual(c.calls, [])

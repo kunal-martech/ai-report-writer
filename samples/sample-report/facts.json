@@ -12,7 +12,7 @@
       "id": "F2",
       "key": "period.current",
       "label": "current period label",
-      "display": "this month",
+      "display": "Nov 2026",
       "sign": 0,
       "kind": "text"
     },
@@ -20,7 +20,7 @@
       "id": "F3",
       "key": "period.previous",
       "label": "previous period label",
-      "display": "last month",
+      "display": "Oct 2026",
       "sign": 0,
       "kind": "text"
     },
@@ -433,5 +433,6 @@
       "kind": "number"
     }
   ],
-  "caveats": []
+  "caveats": [],
+  "flags": []
 }

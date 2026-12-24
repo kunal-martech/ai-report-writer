@@ -55,7 +55,7 @@ class Markdown(unittest.TestCase):
 
     def test_empty_draft_message(self):
         md = render_markdown("", small_factset(), "Acme", False, False, ["attempt_error: empty output"], 3)
-        self.assertIn("No draft was produced", md)
+        self.assertIn("no draft was produced", md)
 
 
 class Html(unittest.TestCase):

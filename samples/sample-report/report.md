@@ -4,7 +4,7 @@
 # Monthly search report: Example Shoes
 
 ## Summary
-For Example Shoes, organic search clicks fell by 13.0% in this month compared with last month, ending at 9,778 clicks. Impressions rose 1.5%, and the average position slipped by 0.2 places.
+For Example Shoes, organic search clicks fell by 13.0% during Nov 2026 compared with Oct 2026, ending at 9,778 clicks. Impressions rose 1.5%, and the average position slipped by 0.2 places.
 This is a draft for human review, and the data does not show why these movements happened.
 
 ## What went well
@@ -24,10 +24,10 @@ This is a draft for human review, and the data does not show why these movements
 - Based on the data supplied, the cause of these changes is not known; treat them as questions to check.
 
 ## Next steps
-- Review the page targeting "neutral running shoes", which sits at position 10.4 with 6,965 impressions.
-- Review the page targeting "vegan running shoes", which sits at position 18.4 with 6,851 impressions.
-- Review the page targeting "kids running shoes", which sits at position 14.4 with 6,320 impressions.
-- Confirm what the agency changed this month and add it to the notes so the next report can explain movements.
+- Check which page ranks for "neutral running shoes", which sits at position 10.4 with 6,965 impressions.
+- Check which page ranks for "vegan running shoes", which sits at position 18.4 with 6,851 impressions.
+- Check which page ranks for "kids running shoes", which sits at position 14.4 with 6,320 impressions.
+- Confirm what the agency changed during the period and add it to the notes so the next report can explain movements.
 - Review this draft with the account manager before anything is sent to the client.
 
 ## Facts used
@@ -35,8 +35,8 @@ This is a draft for human review, and the data does not show why these movements
 | ID | Meaning | Value |
 |---|---|---|
 | F1 | client name | Example Shoes |
-| F2 | current period label | this month |
-| F3 | previous period label | last month |
+| F2 | current period label | Nov 2026 |
+| F3 | previous period label | Oct 2026 |
 | F4 | total clicks, current period | 9,778 |
 | F5 | total clicks, previous period | 11,241 |
 | F6 | change in total clicks (percent, size only) | 13.0% |

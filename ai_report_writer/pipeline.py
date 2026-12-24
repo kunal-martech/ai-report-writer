@@ -9,6 +9,15 @@ from .prompt import SYSTEM, build_feedback, build_user
 from .validator import validate
 
 
+# Only these count as a finished answer. refusal, pause_turn, max_tokens,
+# model_context_window_exceeded, an empty or unknown reason are attempt errors.
+SUCCESS_STOP_REASONS = ("end_turn", "stop_sequence")
+STOP_HINTS = {"max_tokens": "output was cut off", "refusal": "the model declined to answer",
+              "pause_turn": "the turn was paused, not finished",
+              "model_context_window_exceeded": "the prompt and output did not fit the context window",
+              "": "no stop reason was returned"}
+
+
 @dataclass
 class Attempt:
     number: int
@@ -35,8 +44,9 @@ def run_pipeline(model, facts: FactSet, notes: Optional[str] = None, max_retries
     attempts: List[Attempt] = []
     for n in range(1, max_retries + 2):
         out = model.generate(SYSTEM, user)
-        if out.stop_reason == "max_tokens":
-            errors = ["attempt_error: output was cut off (stop_reason=max_tokens)"]
+        if out.stop_reason not in SUCCESS_STOP_REASONS:
+            errors = ["attempt_error: model stopped with stop_reason=%r, not a normal end of turn "
+                      "(%s)" % (out.stop_reason, STOP_HINTS.get(out.stop_reason, "output not trusted"))]
         elif not out.text.strip():
             errors = ["attempt_error: empty output"]
         else:
