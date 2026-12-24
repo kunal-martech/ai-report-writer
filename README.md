@@ -42,7 +42,7 @@ python3 -m ai_report_writer --dir my-exports --client "Client name"
 
 Before the cost prompt it checks that the `anthropic` package is installed and that `ANTHROPIC_API_KEY` (or `ANTHROPIC_AUTH_TOKEN`) is set (exit 3 if not). It then prints the number of API calls and a cost ceiling, and asks y/N (`--yes` skips the question). Answering no, end of input, or no terminal without `--yes` exits 2. The client is created with `max_retries=0`: the SDK's own automatic retries (default 2) would otherwise multiply the call count, so the ceiling would not be exact. The cost is that one transient API error (rate limit, 5xx) ends the run with exit 3 instead of being retried silently. Default model is `claude-sonnet-5-5`, 3000 output tokens per call. The ceiling uses Sonnet 5.5 list prices from the plan (USD 2 input, USD 10 output per million tokens); check current prices before relying on it.
 
-**Real mode has not been run for this repository. There was no API key.** It is covered only by tests that use a fake client. Expect to tune the prompt on first real use.
+**Real mode was run once on 25 Dec 2026 through the Claude Code CLI (see the last section); otherwise it is covered by tests that use a fake client.** Expect to tune the prompt on first real use.
 
 ## Review and approval
 
@@ -106,3 +106,9 @@ python3 -m unittest discover -s tests -t .
 `ai_report_writer/` code (`facts.py`, `validator.py`, `prompt.py`, `pipeline.py`, `models.py`, `render.py`, `evals.py`, `cli.py`); `tests/`; `evals/cases/`; `samples/`; [docs/product-notes.md](docs/product-notes.md) (what was built, departures from the plan).
 
 MIT licence. Copyright (c) 2026 Kunal Yadav.
+
+## Real-model run (25 Dec 2026)
+
+`samples/` with `--client "Example Shoes"`: 1 API call, validator passed on attempt 1 (no retries). The report is a draft that needs human review. Files: `samples/real-run-2026-12-25/report/`.
+
+How it was run: through the Claude Code CLI (`claude -p`, Sonnet, Claude Code's system prompt replaced, tools disabled), using a local stand-in for the `anthropic` package, not the Anthropic API directly. Effort, structured output and server-side settings were not applied. The CLI's organization settings injected a memory-file instruction in a first attempt, so the stand-in appends a note telling the model to ignore it; that attempt was discarded and the run repeated. This is one small run: it shows real behaviour, not a benchmark.
