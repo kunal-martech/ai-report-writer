@@ -79,7 +79,7 @@ Cases per type (n): raw_digit 14, unknown_id 3, direction 5, direction_unclear 1
 
 ## Limitations
 
-- Real mode untested against the live API (see above). No live-model run of any kind has been made, so retry rates and real failure types are unknown.
+- Real mode not run against the Anthropic API directly. One real-model run was made through the Claude Code CLI (see "Real-model run" below): 1 call, passed on the first attempt. One run says nothing about retry rates or real failure types.
 - Direction check is a heuristic: it matches direction words to the numbers in the same clause. It misses negations ("did not rise") and sentences that mix several facts.
 - Digits and number words ("one", "half", "percent") are blocked everywhere, including "Q4" and numbered lists. Dates must also be placeholders.
 - Numbers in agency notes cannot be quoted: the model is told not to copy digits from the notes, and the validator rejects any digit outside a placeholder. Put figures you want in the report into the exports, not the notes.
