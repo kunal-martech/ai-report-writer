@@ -12,13 +12,13 @@ The plan this tool implements is [ai-feature-case-study](https://github.com/kuna
 | Human approval, nothing auto-sent | DRAFT banner; the tool only writes files |
 | Sentence-to-fact links for fast review | HTML values carry their fact ID on hover, plus a facts table |
 | Sonnet 5.5 default, cost visible | `claude-sonnet-5-5`, call count and cost ceiling before the call |
-| Golden set with deliberately bad drafts | `evals/cases/`, 47 cases, validator-only, offline |
+| Golden set with deliberately bad drafts | `evals/cases/`, 62 cases (50 bad, 12 clean), validator-only, offline |
 
 ## Departures from the plan (scope set for this build)
 
 - **Retries: 2, not 1.** The plan retries once then falls back. This build allows 2 retries (3 calls) before the fallback, to give the model one more chance; the ceiling shown to the user is for 3 calls. `--max-retries` changes it.
-- **Eval set: 47 cases, not about 60.** Per-type n is 1 to 14 (raw_digit 14, direction 5, guarantee 4, unknown_id 3, bad_structure 3, unsupported_cause 3, link_or_html 3, the rest 1 or 2). Perfect precision and recall on this set is a regression check on the validator, not a measure of quality. No case comes from real model output.
-- **No live-model run.** Real mode has never been called with a real key. The mock model's mistakes are scripted. Stop-reason handling, the `max_retries=0` client and the cost ceiling are tested with fake clients only.
+- **Eval set: 62 cases, about the 60 the plan asked for.** Per-type n is 2 to 15 (raw_digit 15, direction 5, guarantee 4, most others 3, missing_caveat 2). Perfect precision and recall on this set is a regression check on the validator, not a measure of quality. No case comes from real model output.
+- **Only small live runs.** Real mode has not been called with an API key directly. It was run 11 times on 25 Dec 2026 through the Claude Code CLI (all passed on attempt 1; see the README). The mock model's mistakes are scripted. Stop-reason handling, the `max_retries=0` client and the cost ceiling are tested with fake clients only.
 - **Hard-failure fallback is built, but narrower than the plan.** After failed retries the body is a fixed template filled from facts (no model text), with the rejected draft in a collapsed appendix. There is no separate soft-failure path (flagged draft with highlighted spans); every validation failure takes the same path. Exit code stays 1.
 - **Not built:** the plan's LLM-judge and Haiku tone screen, Batch API, the GA4 input, `missing_must_mention`, an analyst-note cause source (so any causal phrase is rejected, `unsupported_cause`), the other four caveat triggers, a name-entity check for personal data, and an adversarial prompt-injection golden set run against a real model.
 - **Prompt pre-filter is partial.** Control and zero-width characters, newlines, `<` `>`, length over 200 and instruction-like phrases are handled. URLs inside titles are not flagged, and flagged text is masked as `[flagged text]` rather than hashed.
@@ -42,7 +42,7 @@ The plan this tool implements is [ai-feature-case-study](https://github.com/kuna
 - How often a real model needs a retry, or fails all three attempts. The mock model's mistakes are scripted.
 - Whether account managers find the draft faster to review than writing from scratch. No user has used it.
 - Real per-report cost. The ceiling is an upper bound from list prices, not a measurement.
-- Validator recall on real model output. The 47 eval cases were written alongside the validator by the same author, with small n per type.
+- Validator recall on real model output. The 62 eval cases were written alongside the validator by the same author, with small n per type.
 - Whether the phone mask has false negatives on real queries (formats beyond India, US and UK shapes), and whether the injection patterns are enough.
 
 ## Next steps if this goes further
